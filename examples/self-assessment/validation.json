@@ -1,0 +1,184 @@
+{
+  "formId": "self-assessment-tax-return",
+  "version": "1.0.0",
+  "title": "Self Assessment Tax Return",
+  "fields": [
+    {
+      "fieldId": "taxYear",
+      "type": "enum",
+      "required": true,
+      "validation": {
+        "allowedValues": ["2023-24", "2024-25"]
+      }
+    },
+    {
+      "fieldId": "firstName",
+      "type": "string",
+      "required": true,
+      "validation": {
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    {
+      "fieldId": "lastName",
+      "type": "string",
+      "required": true,
+      "validation": {
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    {
+      "fieldId": "dateOfBirth",
+      "type": "date",
+      "required": true,
+      "validation": {
+        "max": "2006-04-05"
+      }
+    },
+    {
+      "fieldId": "nationalInsuranceNumber",
+      "type": "string",
+      "required": true,
+      "validation": {
+        "pattern": "^[A-Z]{2}[0-9]{6}[A-D]$"
+      }
+    },
+    {
+      "fieldId": "hasUTR",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "fieldId": "utr",
+      "type": "string",
+      "required": false,
+      "validation": {
+        "pattern": "^[0-9]{10}$"
+      }
+    },
+    {
+      "fieldId": "hasEmploymentIncome",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "fieldId": "employmentIncome",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "employmentTaxPaid",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "hasSelfEmployment",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "fieldId": "selfEmploymentTurnover",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "selfEmploymentExpenses",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "hasWorkFromHome",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "fieldId": "workFromHomeMethod",
+      "type": "enum",
+      "required": false,
+      "validation": {
+        "allowedValues": ["simplified", "actual-costs"]
+      }
+    },
+    {
+      "fieldId": "workFromHomeSimplifiedAmount",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "max": 312,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "workFromHomeActualCosts",
+      "type": "currency",
+      "required": false,
+      "validation": {
+        "min": 0,
+        "scale": 2
+      }
+    },
+    {
+      "fieldId": "employmentExpenses",
+      "type": "repeatingGroup",
+      "required": false,
+      "validation": {
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "fields": [
+        {
+          "fieldId": "expenseType",
+          "type": "enum",
+          "required": true,
+          "validation": {
+            "allowedValues": ["uniform", "tools", "professional-fees", "travel", "other"]
+          }
+        },
+        {
+          "fieldId": "expenseAmount",
+          "type": "currency",
+          "required": true,
+          "validation": {
+            "min": 0,
+            "scale": 2
+          }
+        },
+        {
+          "fieldId": "expenseDescription",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 200
+          }
+        }
+      ]
+    },
+    {
+      "fieldId": "declaration",
+      "type": "boolean",
+      "required": true,
+      "validation": {
+        "allowedValues": ["true"]
+      }
+    }
+  ]
+}

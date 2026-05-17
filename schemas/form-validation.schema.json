@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://p3s.dev/schemas/form-validation.schema.json",
+  "title": "Form Validation Definition",
+  "description": "Defines form fields, data types, and validation rules. Consumed by server-side validators (e.g. Java/Spring) and client-side validators (e.g. Zod).",
+  "type": "object",
+  "required": ["formId", "version", "fields"],
+  "additionalProperties": false,
+  "properties": {
+    "formId": {
+      "type": "string",
+      "description": "Unique identifier for this form. Must match the companion UI definition."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this form definition. Must match the companion UI definition."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the form."
+    },
+    "fields": {
+      "type": "array",
+      "description": "Ordered list of field definitions.",
+      "items": {
+        "$ref": "#/definitions/fieldDefinition"
+      }
+    }
+  },
+  "definitions": {
+    "fieldDefinition": {
+      "type": "object",
+      "required": ["fieldId", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "fieldId": {
+          "type": "string",
+          "description": "Unique identifier for this field within the form. Used by the UI definition to reference this field."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "date",
+            "datetime",
+            "enum",
+            "array",
+            "currency",
+            "percentage",
+            "object",
+            "repeatingGroup"
+          ],
+          "description": "Data type of the field."
+        },
+        "required": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether this field must have a value."
+        },
+        "defaultValue": {
+          "description": "Default value for this field. Type must match the field type."
+        },
+        "itemType": {
+          "$ref": "#/definitions/fieldDefinition",
+          "description": "For array fields, defines the type of each array element."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/fieldDefinition"
+          },
+          "description": "For object or repeatingGroup fields, defines the nested child fields."
+        },
+        "validation": {
+          "$ref": "#/definitions/validationRules"
+        }
+      }
+    },
+    "validationRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minLength": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum character length for string fields."
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum character length for string fields."
+        },
+        "pattern": {
+          "type": "string",
+          "description": "ECMA-262 regular expression pattern for string validation."
+        },
+        "min": {
+          "description": "Minimum value for number fields, or maximum past date (ISO 8601 string) for date/datetime fields."
+        },
+        "max": {
+          "description": "Maximum value for number fields, or maximum future date (ISO 8601 string) for date/datetime fields."
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of digits for decimal numbers (e.g. 10 for DECIMAL(10,2))."
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of digits after the decimal point (e.g. 2 for DECIMAL(10,2))."
+        },
+        "allowedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of allowed string values for enum or array fields."
+        },
+        "minItems": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum number of items for array or repeatingGroup fields."
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum number of items for array or repeatingGroup fields."
+        },
+        "uniqueItems": {
+          "type": "boolean",
+          "description": "Whether array items must be unique."
+        }
+      }
+    }
+  }
+}

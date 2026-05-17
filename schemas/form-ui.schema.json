@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://p3s.dev/schemas/form-ui.schema.json",
+  "title": "Form UI Definition",
+  "description": "Defines UI layout, labels, hints, and visibility rules for a form. References fields defined in the companion validation schema.",
+  "type": "object",
+  "required": ["formId", "version", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "formId": {
+      "type": "string",
+      "description": "Unique identifier for this form. Must match the companion validation definition."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this form definition. Must match the companion validation definition."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title displayed at the top of the form."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional subtitle or introductory text."
+    },
+    "layout": {
+      "type": "object",
+      "required": ["sections"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["single-page", "multi-page", "wizard"],
+          "default": "single-page",
+          "description": "Overall layout strategy for the form."
+        },
+        "sections": {
+          "type": "array",
+          "description": "Ordered list of sections (pages) containing fields.",
+          "items": {
+            "$ref": "#/definitions/section"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "section": {
+      "type": "object",
+      "required": ["sectionId", "title", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "sectionId": {
+          "type": "string",
+          "description": "Unique identifier for this section."
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer",
+          "description": "Explicit ordering index."
+        },
+        "visibility": {
+          "$ref": "#/definitions/conditionGroup",
+          "description": "Optional visibility rules for the entire section."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/uiField"
+          }
+        }
+      }
+    },
+    "uiField": {
+      "type": "object",
+      "required": ["fieldId"],
+      "additionalProperties": false,
+      "properties": {
+        "fieldId": {
+          "type": "string",
+          "description": "References a fieldId from the validation schema."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label for the field."
+        },
+        "hint": {
+          "type": "string",
+          "description": "Short hint displayed below or beside the label."
+        },
+        "helpText": {
+          "type": "string",
+          "description": "Longer explanatory text, e.g. for a tooltip or expandable panel."
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "component": {
+          "$ref": "#/definitions/componentHint",
+          "description": "Framework-agnostic component hint. The renderer maps this to a concrete component implementation."
+        },
+        "width": {
+          "type": "string",
+          "enum": ["full", "half", "third", "quarter"],
+          "default": "full",
+          "description": "Suggested width of the field within its container."
+        },
+        "visibility": {
+          "$ref": "#/definitions/conditionGroup",
+          "description": "Rules that determine whether this field is shown."
+        },
+        "disabled": {
+          "$ref": "#/definitions/conditionGroup",
+          "description": "Rules that determine whether this field is disabled (greyed out but visible)."
+        },
+        "validationMessages": {
+          "type": "object",
+          "description": "Custom validation error messages keyed by rule name (e.g. minLength, pattern).",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "integer",
+          "description": "Explicit ordering index within the section."
+        }
+      }
+    },
+    "componentHint": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Framework-agnostic component identifier. The renderer maps this string to a concrete React/Vue/Angular component."
+        },
+        "variant": {
+          "type": "string",
+          "description": "Optional style variant (e.g. 'large', 'compact')."
+        },
+        "props": {
+          "type": "object",
+          "description": "Additional properties passed through to the renderer component."
+        }
+      }
+    },
+    "conditionGroup": {
+      "type": "object",
+      "required": ["operator", "conditions"],
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "type": "string",
+          "enum": ["and", "or"]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/condition"
+              },
+              {
+                "$ref": "#/definitions/conditionGroup"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["fieldId", "operator"],
+      "additionalProperties": false,
+      "properties": {
+        "fieldId": {
+          "type": "string",
+          "description": "The field whose value is being evaluated."
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual",
+            "in",
+            "notIn",
+            "contains",
+            "startsWith",
+            "endsWith",
+            "isEmpty",
+            "isNotEmpty"
+          ]
+        },
+        "value": {
+          "description": "Value to compare against. Not required for isEmpty/isNotEmpty operators."
+        }
+      }
+    }
+  }
+}

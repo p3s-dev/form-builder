@@ -1,0 +1,359 @@
+{
+  "formId": "self-assessment-tax-return",
+  "version": "1.0.0",
+  "title": "Self Assessment Tax Return",
+  "description": "Complete your self assessment tax return for the selected tax year.",
+  "layout": {
+    "type": "wizard",
+    "sections": [
+      {
+        "sectionId": "personal-details",
+        "title": "Personal Details",
+        "description": "Please provide your personal information.",
+        "order": 1,
+        "fields": [
+          {
+            "fieldId": "taxYear",
+            "label": "Tax Year",
+            "hint": "Select the tax year you are filing for",
+            "component": {
+              "type": "select"
+            },
+            "width": "half"
+          },
+          {
+            "fieldId": "firstName",
+            "label": "First Name",
+            "component": {
+              "type": "text-input"
+            },
+            "width": "half"
+          },
+          {
+            "fieldId": "lastName",
+            "label": "Last Name",
+            "component": {
+              "type": "text-input"
+            },
+            "width": "half"
+          },
+          {
+            "fieldId": "dateOfBirth",
+            "label": "Date of Birth",
+            "component": {
+              "type": "date-picker"
+            },
+            "width": "half"
+          },
+          {
+            "fieldId": "nationalInsuranceNumber",
+            "label": "National Insurance Number",
+            "hint": "For example, QQ123456C",
+            "placeholder": "QQ123456C",
+            "component": {
+              "type": "text-input",
+              "variant": "uppercase"
+            },
+            "width": "half"
+          },
+          {
+            "fieldId": "hasUTR",
+            "label": "Do you have a Unique Taxpayer Reference (UTR)?",
+            "component": {
+              "type": "radio",
+              "props": {
+                "options": [
+                  { "value": "true", "label": "Yes" },
+                  { "value": "false", "label": "No" }
+                ]
+              }
+            },
+            "width": "full"
+          },
+          {
+            "fieldId": "utr",
+            "label": "Unique Taxpayer Reference (UTR)",
+            "hint": "Your 10-digit UTR number",
+            "placeholder": "1234567890",
+            "component": {
+              "type": "text-input"
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasUTR",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sectionId": "income",
+        "title": "Income",
+        "description": "Tell us about your income sources.",
+        "order": 2,
+        "fields": [
+          {
+            "fieldId": "hasEmploymentIncome",
+            "label": "Did you have employment income (PAYE) during this tax year?",
+            "component": {
+              "type": "radio",
+              "props": {
+                "options": [
+                  { "value": "true", "label": "Yes" },
+                  { "value": "false", "label": "No" }
+                ]
+              }
+            }
+          },
+          {
+            "fieldId": "employmentIncome",
+            "label": "Total employment income",
+            "hint": "Gross salary before tax from all employments",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasEmploymentIncome",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            },
+            "validationMessages": {
+              "min": "Employment income cannot be negative"
+            }
+          },
+          {
+            "fieldId": "employmentTaxPaid",
+            "label": "Total tax paid through PAYE",
+            "hint": "Total income tax deducted from your salary",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasEmploymentIncome",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            }
+          },
+          {
+            "fieldId": "hasSelfEmployment",
+            "label": "Were you self-employed during this tax year?",
+            "component": {
+              "type": "radio",
+              "props": {
+                "options": [
+                  { "value": "true", "label": "Yes" },
+                  { "value": "false", "label": "No" }
+                ]
+              }
+            }
+          },
+          {
+            "fieldId": "selfEmploymentTurnover",
+            "label": "Self-employment turnover",
+            "hint": "Total income from self-employment before expenses",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasSelfEmployment",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            }
+          },
+          {
+            "fieldId": "selfEmploymentExpenses",
+            "label": "Self-employment expenses",
+            "hint": "Total allowable business expenses",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasSelfEmployment",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sectionId": "expenses",
+        "title": "Employment Expenses",
+        "description": "Claim additional expenses related to your employment.",
+        "order": 3,
+        "fields": [
+          {
+            "fieldId": "hasWorkFromHome",
+            "label": "Did you work from home during this tax year?",
+            "component": {
+              "type": "radio",
+              "props": {
+                "options": [
+                  { "value": "true", "label": "Yes" },
+                  { "value": "false", "label": "No" }
+                ]
+              }
+            }
+          },
+          {
+            "fieldId": "workFromHomeMethod",
+            "label": "How do you want to calculate your work from home expenses?",
+            "hint": "Simplified method uses flat rates. Actual costs requires detailed records.",
+            "component": {
+              "type": "radio",
+              "props": {
+                "options": [
+                  { "value": "simplified", "label": "Simplified flat rate" },
+                  { "value": "actual-costs", "label": "Actual costs" }
+                ]
+              }
+            },
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasWorkFromHome",
+                  "operator": "equals",
+                  "value": true
+                }
+              ]
+            }
+          },
+          {
+            "fieldId": "workFromHomeSimplifiedAmount",
+            "label": "Work from home allowance",
+            "hint": "Maximum £312 for the full tax year at £6/week",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasWorkFromHome",
+                  "operator": "equals",
+                  "value": true
+                },
+                {
+                  "fieldId": "workFromHomeMethod",
+                  "operator": "equals",
+                  "value": "simplified"
+                }
+              ]
+            }
+          },
+          {
+            "fieldId": "workFromHomeActualCosts",
+            "label": "Actual work from home costs",
+            "hint": "Total of heating, electricity, water, etc. attributable to working from home",
+            "placeholder": "£0.00",
+            "component": {
+              "type": "currency-input",
+              "props": {
+                "currency": "GBP"
+              }
+            },
+            "width": "half",
+            "visibility": {
+              "operator": "and",
+              "conditions": [
+                {
+                  "fieldId": "hasWorkFromHome",
+                  "operator": "equals",
+                  "value": true
+                },
+                {
+                  "fieldId": "workFromHomeMethod",
+                  "operator": "equals",
+                  "value": "actual-costs"
+                }
+              ]
+            }
+          },
+          {
+            "fieldId": "employmentExpenses",
+            "label": "Additional employment expenses",
+            "hint": "Add any other allowable employment expenses",
+            "helpText": "You can claim for uniform, tools, professional subscriptions, and business travel. You cannot claim for commuting to your normal place of work.",
+            "component": {
+              "type": "repeating-group",
+              "props": {
+                "addButtonLabel": "Add expense",
+                "removeButtonLabel": "Remove expense"
+              }
+            },
+            "width": "full"
+          }
+        ]
+      },
+      {
+        "sectionId": "declaration",
+        "title": "Declaration",
+        "description": "Please confirm the information you have provided is accurate.",
+        "order": 4,
+        "fields": [
+          {
+            "fieldId": "declaration",
+            "label": "I declare that the information I have provided is true and complete to the best of my knowledge.",
+            "component": {
+              "type": "checkbox"
+            },
+            "validationMessages": {
+              "allowedValues": "You must confirm this declaration to continue"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
