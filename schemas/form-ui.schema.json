@@ -111,8 +111,17 @@
           "description": "Suggested width of the field within its container."
         },
         "visibility": {
-          "$ref": "#/definitions/conditionGroup",
-          "description": "Rules that determine whether this field is shown."
+          "oneOf": [
+            {
+              "$ref": "#/definitions/conditionGroup"
+            },
+            {
+              "type": "string",
+              "enum": ["required"],
+              "description": "Inherit visibility from the validation schema's required conditions. Show when required, hide when not."
+            }
+          ],
+          "description": "Rules that determine whether this field is shown. Set to \"required\" to inherit visibility from the validation schema's required conditions."
         },
         "disabled": {
           "$ref": "#/definitions/conditionGroup",

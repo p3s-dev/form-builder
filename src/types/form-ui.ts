@@ -57,8 +57,10 @@ export interface UIField {
   component?: ComponentHint;
   /** Suggested width of the field within its container */
   width?: Width;
-  /** Rules that determine whether this field is shown */
-  visibility?: ConditionGroup;
+  /** Rules that determine whether this field is shown.
+   *  Set to `"required"` to inherit visibility from the validation schema's required conditions
+   *  (show when required, hide when not). */
+  visibility?: ConditionGroup | 'required';
   /** Rules that determine whether this field is disabled (greyed out but visible) */
   disabled?: ConditionGroup;
   /** Custom validation error messages keyed by rule name (e.g. minLength, pattern) */

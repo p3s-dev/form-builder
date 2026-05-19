@@ -79,16 +79,7 @@
               "type": "text-input"
             },
             "width": "half",
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasUTR",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            }
+            "visibility": "required"
           }
         ]
       },
@@ -123,16 +114,7 @@
               }
             },
             "width": "half",
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasEmploymentIncome",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            },
+            "visibility": "required",
             "validationMessages": {
               "min": "Employment income cannot be negative"
             }
@@ -149,16 +131,7 @@
               }
             },
             "width": "half",
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasEmploymentIncome",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            }
+            "visibility": "required"
           },
           {
             "fieldId": "hasSelfEmployment",
@@ -185,16 +158,7 @@
               }
             },
             "width": "half",
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasSelfEmployment",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            }
+            "visibility": "required"
           },
           {
             "fieldId": "selfEmploymentExpenses",
@@ -208,16 +172,7 @@
               }
             },
             "width": "half",
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasSelfEmployment",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            }
+            "visibility": "required"
           }
         ]
       },
@@ -253,16 +208,7 @@
                 ]
               }
             },
-            "visibility": {
-              "operator": "and",
-              "conditions": [
-                {
-                  "fieldId": "hasWorkFromHome",
-                  "operator": "equals",
-                  "value": true
-                }
-              ]
-            }
+            "visibility": "required"
           },
           {
             "fieldId": "workFromHomeSimplifiedAmount",
@@ -279,16 +225,8 @@
             "visibility": {
               "operator": "and",
               "conditions": [
-                {
-                  "fieldId": "hasWorkFromHome",
-                  "operator": "equals",
-                  "value": true
-                },
-                {
-                  "fieldId": "workFromHomeMethod",
-                  "operator": "equals",
-                  "value": "simplified"
-                }
+                { "fieldId": "hasWorkFromHome", "operator": "equals", "value": true },
+                { "fieldId": "workFromHomeMethod", "operator": "equals", "value": "simplified" }
               ]
             }
           },
@@ -307,16 +245,8 @@
             "visibility": {
               "operator": "and",
               "conditions": [
-                {
-                  "fieldId": "hasWorkFromHome",
-                  "operator": "equals",
-                  "value": true
-                },
-                {
-                  "fieldId": "workFromHomeMethod",
-                  "operator": "equals",
-                  "value": "actual-costs"
-                }
+                { "fieldId": "hasWorkFromHome", "operator": "equals", "value": true },
+                { "fieldId": "workFromHomeMethod", "operator": "equals", "value": "actual-costs" }
               ]
             }
           },

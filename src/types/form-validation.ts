@@ -41,8 +41,8 @@ export interface FieldDefinition {
   fieldId: string;
   /** Data type of the field */
   type: FieldType;
-  /** Whether this field must have a value */
-  required?: boolean;
+  /** Whether this field must have a value. Can be a boolean or a condition group evaluated at runtime. */
+  required?: boolean | import('./form-ui').ConditionGroup;
   /** Default value for this field */
   defaultValue?: unknown;
   /** For array fields, defines the type of each array element */
